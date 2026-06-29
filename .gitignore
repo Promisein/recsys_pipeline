@@ -1,5 +1,77 @@
-.idea
-*.pyc
-data_exchange_center/offline/common/imp_term.pkl
-data_exchange_center/offline/rank/train_data.csv
-data_exchange_center/offline/rank/test_data.csv
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments and local config
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local assistant/tooling state
+.claude/
+CLAUDE.md
+AGENTS.md
+docs/superpowers/
+
+# Logs and runtime output
+*.log
+*.out.log
+*.err.log
+logs/
+outputs/
+
+# Data, databases, and generated ML artifacts
+*.csv
+*.tsv
+*.parquet
+*.pkl
+*.pickle
+*.db
+*.sqlite
+*.sqlite3
+*.npy
+*.npz
+*.pt
+*.pth
+*.onnx
+*.joblib
+
+# Keep source/config files and explicit placeholders
+!v2/data/raw/.gitkeep
+
+# Project data/output directories
+V1/data_exchange_center/offline/common/
+V1/data_exchange_center/offline/ml-1m/
+V1/data_exchange_center/offline/rank/
+V1/data_exchange_center/offline/recall/
+V1/data_exchange_center/offline_to_online/
+V1/data_exchange_center/online/feast/**/*.db
+V1/data_exchange_center/online/feast/*.parquet
+V1/data_exchange_center/online/triton/**/model/
+V1/offline/rank/outputs/
+V1/offline/recall/outputs/
+V1/online/main/outputs/
+V1/analysis/outputs/
+v2/data/raw/*
+!v2/data/raw/.gitkeep
+v2/data/interim/
+v2/data/processed/
+v2/experiments/runs/

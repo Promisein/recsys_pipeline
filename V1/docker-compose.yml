@@ -1,0 +1,60 @@
+services:
+  redis:
+    image: redis:6.0.0
+    container_name: recsys-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  elasticsearch:
+    image: elasticsearch:8.8.0
+    container_name: recsys-es
+    environment:
+      - discovery.type=single-node
+      - ELASTIC_PASSWORD=${ES_PASSWORD:-changeme}
+      - xpack.security.enabled=true
+      - xpack.security.http.ssl.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "9200:9200"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -u elastic:${ES_PASSWORD:-changeme} http://localhost:9200 >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+    restart: unless-stopped
+
+  feast:
+    image: feastdev/feature-server:0.31.0
+    container_name: recsys-feast
+    working_dir: /home/hs/ml/feature_repo
+    entrypoint: ["bash", "-lc"]
+    command: >
+      "feast apply &&
+       feast materialize-incremental '2100-01-01 00:00:00' &&
+       feast serve -h 0.0.0.0 -p 6566"
+    ports:
+      - "6566:6566"
+    volumes:
+      - ./data_exchange_center/online/feast:/home/hs
+    restart: unless-stopped
+
+  triton:
+    image: nvcr.io/nvidia/tritonserver:20.12-py3
+    container_name: recsys-triton
+    entrypoint: ["bash", "-lc"]
+    command: >
+      "rm -f /opt/tritonserver/lib/libnvidia-ml.so.1 &&
+       /opt/tritonserver/nvidia_entrypoint.sh tritonserver --model-repository=/models"
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+      - "8002:8002"
+    volumes:
+      - ./data_exchange_center/online/triton:/models
+    restart: unless-stopped
+
+volumes:
+  es-data:

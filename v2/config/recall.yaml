@@ -1,0 +1,72 @@
+experiment:
+  id: mind_small_four_channel_recall_v2
+  description: MIND-small 四路召回、validation 选参和一次性冻结 test,topk200
+
+paths:
+  news: v2/data/processed/catalogs/news.parquet
+  availability: v2/data/processed/recall/news_availability.parquet
+  train_fit_queries: v2/data/processed/splits/train_fit_queries.parquet
+  train_behaviors: v2/data/interim/behaviors_train.parquet
+  train_clicks: v2/data/processed/recall/train_click_events.parquet
+  train_sequences: v2/data/processed/recall/user_sequences_train.parquet
+  validation_queries: v2/data/processed/splits/validation_queries.parquet
+  validation_targets: v2/data/processed/recall/validation_targets.parquet
+  final_train_queries: v2/data/processed/splits/final_train_queries.parquet
+  final_train_behaviors: v2/data/interim/behaviors_train.parquet
+  final_train_clicks: v2/data/processed/recall/final_train_click_events.parquet
+  final_train_sequences: v2/data/processed/recall/user_sequences_final.parquet
+  test_queries: v2/data/processed/splits/test_queries.parquet
+  test_targets: v2/data/processed/recall/test_targets.parquet
+  split_manifest: v2/data/processed/splits/split_manifest.json
+  output_root: v2/experiments/runs
+
+evaluation:
+  cutoffs: [50, 100, 200]
+  primary_metric: recall@200
+  secondary_metric: ndcg@200
+  protocols: [primary, novel_only]
+  candidate_k: 200
+
+channels:
+  popular:
+    half_lives_hours: [12, 24, 48, 72]
+  itemcf:
+    cooccurrence_windows: [5, 10, 20]
+    distance_decays: [0.7, 0.85, 1.0]
+    max_neighbors: 300
+    recent_history_length: 50
+  content:
+    word_ngram_range: [1, 2]
+    max_features: 50000
+    dimension: 128
+    recency_decays: [0.8, 0.9, 1.0]
+  two_tower:
+    embedding_dimension: 128
+    item_id_dimension: 64
+    category_dimension: 16
+    context_dimension: 8
+    max_history_length: 50
+    exposed_negatives: 4
+    temperature: 0.07
+    exposed_negative_weight: 0.5
+    epochs: 5
+    epoch_values: [3, 5, 8, 10, 15]
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    seeds: [20260628]
+
+fusion:
+  rrf_k_values: [10, 30, 60, 100]
+  weight_step: 0.25
+
+runtime:
+  device: cuda
+  precision: bf16
+  train_batch_size: 128
+  gradient_accumulation_steps: 4
+  item_encode_batch_size: 4096
+  query_encode_batch_size: 512
+  retrieval_query_batch_size: 256
+  retrieval_catalog_chunk_size: 8192
+  num_workers: 0
+  deterministic: true

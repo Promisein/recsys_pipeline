@@ -1,0 +1,38 @@
+# 原始数据的固定格式约束；解析器不会自动猜测时间或向量维度。
+dataset:
+  name: MIND-small
+  time_format: "%m/%d/%Y %I:%M:%S %p"
+  embedding_dimension: 100
+
+# 所有路径均相对项目根目录，构建器会拒绝越出根目录的路径。
+paths:
+  raw_root: v2/data/raw
+  raw_manifest: v2/data/manifests/mind_small_manifest.json
+  train_dir: v2/data/raw/MINDsmall_train
+  dev_dir: v2/data/raw/MINDsmall_dev
+  interim_dir: v2/data/interim
+  processed_dir: v2/data/processed
+
+# 时间切分：官方 train 最后一天用于验证，官方 dev 锁定为测试。
+split:
+  validation_date: "2019-11-14"
+  test_date: "2019-11-15"
+# 模型 cutoff 采用左闭边界：训练数据必须严格早于对应时刻。
+  validation_model_cutoff: "2019-11-14T00:00:00"
+  test_model_cutoff: "2019-11-15T00:00:00"
+
+# Zstandard 在压缩率和读取速度之间较均衡；随机种子写入 manifest 供复现。
+output:
+  parquet_compression: zstd
+  random_seed: 20260618
+
+# 召回评估与序列构建的显式业务策略。
+policies:
+  # 主指标保留历史新闻中的真实重复点击正样本。
+  primary_allow_history_items: true
+  # novel-only 辅助指标排除用户历史中的新闻。
+  novel_only_exclude_history_items: true
+  # 重复点击表达重复消费行为，用户序列不去重。
+  preserve_repeated_clicks_in_user_sequence: true
+  # raw 层只读；任何清洗和转换必须输出到 interim/processed。
+  raw_is_immutable: true

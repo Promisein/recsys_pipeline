@@ -1,0 +1,231 @@
+{
+  "dataset": {
+    "name": "Microsoft News Dataset (MIND)",
+    "version": "MIND-small",
+    "local_splits": [
+      "train",
+      "dev"
+    ]
+  },
+  "source": {
+    "official_page": "https://msnews.github.io/",
+    "train_download_url": "https://huggingface.co/datasets/yjw1029/MIND/resolve/main/MINDsmall_train.zip",
+    "dev_download_url": "https://huggingface.co/datasets/yjw1029/MIND/resolve/main/MINDsmall_dev.zip",
+    "download_url_note": "These are the MIND-small links exposed by the official source page when this manifest was prepared."
+  },
+  "download": {
+    "date": "2026-06-18",
+    "date_basis": "Local last-modified date of both downloaded ZIP archives in Asia/Shanghai; this is not the data collection or publication date."
+  },
+  "generated_at": "2026-06-18T19:33:51+08:00",
+  "files": [
+    {
+      "path": "data/raw/MINDsmall_dev.zip",
+      "bytes": 30946172,
+      "last_modified_local": "2026-06-18T18:53:42+08:00",
+      "sha256": "b315cde1c9b9d45008b5a7c4b2e1f87647659f09f74892ae3899c0005d5d6155"
+    },
+    {
+      "path": "data/raw/MINDsmall_dev/behaviors.tsv",
+      "bytes": 42838544,
+      "last_modified_local": "2024-08-11T12:00:26+08:00",
+      "sha256": "b6c460e33b1a8693252ded6e626da7d3ccf78920eea2ec11889020bb7d8443ef",
+      "rows": 73152
+    },
+    {
+      "path": "data/raw/MINDsmall_dev/entity_embedding.vec",
+      "bytes": 21960998,
+      "last_modified_local": "2024-08-11T12:00:36+08:00",
+      "sha256": "f1a0818a7c0136dd94f22ac003841c6dccbac2287c668b35402bb436eb400fb9",
+      "rows": 22893
+    },
+    {
+      "path": "data/raw/MINDsmall_dev/news.tsv",
+      "bytes": 33519092,
+      "last_modified_local": "2024-08-11T12:00:32+08:00",
+      "sha256": "e5d144667558c449d16084fe6bfa01940c2f5d5785ea9f9110292bc3b94eb822",
+      "rows": 42416
+    },
+    {
+      "path": "data/raw/MINDsmall_dev/relation_embedding.vec",
+      "bytes": 1044588,
+      "last_modified_local": "2024-08-11T12:00:36+08:00",
+      "sha256": "d1bd69f5572714402ca5a3456a0c5f77750444c2f8d9144b0690ce094ad4c12a",
+      "rows": 1091
+    },
+    {
+      "path": "data/raw/MINDsmall_train.zip",
+      "bytes": 52953372,
+      "last_modified_local": "2026-06-18T18:53:37+08:00",
+      "sha256": "a966e5138ad103376e9817e02395719bf1c62ec56e6e98c30d46fbb991a7fafa"
+    },
+    {
+      "path": "data/raw/MINDsmall_train/behaviors.tsv",
+      "bytes": 92019716,
+      "last_modified_local": "2024-08-11T12:00:08+08:00",
+      "sha256": "a424547c8fa17c9ea4879c2110221c2b2f2709f4f7615ede0b0d8e4765158658",
+      "rows": 156965
+    },
+    {
+      "path": "data/raw/MINDsmall_train/entity_embedding.vec",
+      "bytes": 25811015,
+      "last_modified_local": "2024-08-11T12:00:17+08:00",
+      "sha256": "b264a0bbe8a81d485274b07233244be030f67c9e51a842fac94014df107b4eae",
+      "rows": 26904
+    },
+    {
+      "path": "data/raw/MINDsmall_train/news.tsv",
+      "bytes": 41202121,
+      "last_modified_local": "2024-08-11T12:00:14+08:00",
+      "sha256": "cd49d7da275e9c405f627d75a0de9d4ec6ad43ff8a8db5d23a447591676e09d6",
+      "rows": 51282
+    },
+    {
+      "path": "data/raw/MINDsmall_train/relation_embedding.vec",
+      "bytes": 1044588,
+      "last_modified_local": "2024-08-11T12:00:18+08:00",
+      "sha256": "d1bd69f5572714402ca5a3456a0c5f77750444c2f8d9144b0690ce094ad4c12a",
+      "rows": 1091
+    }
+  ],
+  "splits": {
+    "train": {
+      "news": {
+        "rows": 51282,
+        "unique_news": 51282,
+        "duplicate_news_ids": 0,
+        "invalid_column_count_rows": 0,
+        "missing_values_by_field": {
+          "news_id": 0,
+          "category": 0,
+          "subcategory": 0,
+          "title": 0,
+          "abstract": 2666,
+          "url": 0,
+          "title_entities": 0,
+          "abstract_entities": 0
+        },
+        "invalid_title_entities_json_rows": 0,
+        "invalid_abstract_entities_json_rows": 0
+      },
+      "behaviors": {
+        "behavior_rows": 156965,
+        "unique_users": 50000,
+        "impression_candidates": 5843444,
+        "clicks": 236344,
+        "non_clicks": 5607100,
+        "empty_user_rows": 0,
+        "empty_history_rows": 3238,
+        "empty_impressions_rows": 0,
+        "invalid_column_count_rows": 0,
+        "invalid_impression_token_rows": 0,
+        "invalid_label_tokens": 0,
+        "candidate_news_ids_missing_from_news": 0,
+        "history_news_ids_missing_from_news": 0,
+        "unique_candidate_news": 20288,
+        "unique_history_news": 33195
+      },
+      "entity_embeddings": {
+        "rows": 26904,
+        "unique_ids": 26904,
+        "duplicate_ids": 0,
+        "observed_vector_dimensions": [
+          100
+        ],
+        "expected_vector_dimension": 100,
+        "invalid_dimension_rows": 0,
+        "invalid_numeric_rows": 0,
+        "trailing_tab_rows": 26904
+      },
+      "relation_embeddings": {
+        "rows": 1091,
+        "unique_ids": 1091,
+        "duplicate_ids": 0,
+        "observed_vector_dimensions": [
+          100
+        ],
+        "expected_vector_dimension": 100,
+        "invalid_dimension_rows": 0,
+        "invalid_numeric_rows": 0,
+        "trailing_tab_rows": 1091
+      }
+    },
+    "dev": {
+      "news": {
+        "rows": 42416,
+        "unique_news": 42416,
+        "duplicate_news_ids": 0,
+        "invalid_column_count_rows": 0,
+        "missing_values_by_field": {
+          "news_id": 0,
+          "category": 0,
+          "subcategory": 0,
+          "title": 0,
+          "abstract": 2021,
+          "url": 0,
+          "title_entities": 0,
+          "abstract_entities": 0
+        },
+        "invalid_title_entities_json_rows": 0,
+        "invalid_abstract_entities_json_rows": 0
+      },
+      "behaviors": {
+        "behavior_rows": 73152,
+        "unique_users": 50000,
+        "impression_candidates": 2740998,
+        "clicks": 111383,
+        "non_clicks": 2629615,
+        "empty_user_rows": 0,
+        "empty_history_rows": 2214,
+        "empty_impressions_rows": 0,
+        "invalid_column_count_rows": 0,
+        "invalid_impression_token_rows": 0,
+        "invalid_label_tokens": 0,
+        "candidate_news_ids_missing_from_news": 0,
+        "history_news_ids_missing_from_news": 0,
+        "unique_candidate_news": 5369,
+        "unique_history_news": 37681
+      },
+      "entity_embeddings": {
+        "rows": 22893,
+        "unique_ids": 22893,
+        "duplicate_ids": 0,
+        "observed_vector_dimensions": [
+          100
+        ],
+        "expected_vector_dimension": 100,
+        "invalid_dimension_rows": 0,
+        "invalid_numeric_rows": 0,
+        "trailing_tab_rows": 22893
+      },
+      "relation_embeddings": {
+        "rows": 1091,
+        "unique_ids": 1091,
+        "duplicate_ids": 0,
+        "observed_vector_dimensions": [
+          100
+        ],
+        "expected_vector_dimension": 100,
+        "invalid_dimension_rows": 0,
+        "invalid_numeric_rows": 0,
+        "trailing_tab_rows": 1091
+      }
+    }
+  },
+  "combined": {
+    "unique_users": 94057,
+    "unique_news": 65238,
+    "behavior_rows": 230117,
+    "impression_candidates": 8584442,
+    "clicks": 347727,
+    "non_clicks": 8236715
+  },
+  "filtering_rules": [
+    "Raw files are immutable and no records are removed, rewritten, deduplicated, or imputed at this layer.",
+    "Statistics skip structurally invalid rows only for field-level parsing while retaining their counts in quality counters.",
+    "Empty history is valid and is counted rather than filtered.",
+    "Exposure labels are accepted only when exactly 0 or 1; other labels are counted as invalid and are not reinterpreted.",
+    "Trailing empty tokens caused by the official embedding files' final tab are ignored when determining the 100-dimensional vector size.",
+    "Any future filtering must run in interim/processed pipelines and record before/after counts in a new manifest."
+  ]
+}

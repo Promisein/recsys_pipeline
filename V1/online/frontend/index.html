@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recsys Pipeline</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #1f2933;
+      --muted: #65758b;
+      --line: #d8dee8;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --warn: #b45309;
+      --error: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .topbar {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #9ca3af;
+    }
+    .dot.ok { background: #16a34a; }
+    main {
+      padding: 24px 0 40px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .control {
+      padding: 18px;
+    }
+    .control h2, .results h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    input {
+      width: 100%;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0 10px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+    }
+    button {
+      width: 100%;
+      height: 38px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-dark); }
+    button:disabled {
+      cursor: wait;
+      background: #94a3b8;
+    }
+    .meta {
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta b { color: var(--ink); }
+    .results {
+      min-height: 520px;
+      overflow: hidden;
+    }
+    .results-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 18px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .message {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .message.error { color: var(--error); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      background: #fbfcfe;
+    }
+    .rank { width: 70px; }
+    .item { width: 160px; }
+    .score { width: 170px; }
+    .source { width: 120px; }
+    .empty {
+      padding: 48px 18px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+      .topbar { align-items: flex-start; height: auto; padding: 16px 0; flex-direction: column; }
+      th, td { padding: 9px 10px; }
+      .source { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <h1>Recsys Pipeline</h1>
+      <div class="status"><span id="healthDot" class="dot"></span><span id="healthText">checking</span></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="layout">
+      <section class="panel control">
+        <h2>推荐请求</h2>
+        <label for="userid">用户 ID</label>
+        <input id="userid" type="number" min="0" value="1" />
+        <button id="runBtn" type="button">获取推荐</button>
+        <div class="meta">
+          <div>Request ID: <b id="requestId">-</b></div>
+          <div>Fallback: <b id="fallback">-</b></div>
+          <div>Latency: <b id="latency">-</b></div>
+        </div>
+      </section>
+      <section class="panel results">
+        <div class="results-head">
+          <h2>推荐结果</h2>
+          <div id="message" class="message">等待请求</div>
+        </div>
+        <div id="resultBody" class="empty">输入用户 ID 后获取 Top50 推荐。</div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const healthDot = document.getElementById("healthDot");
+    const healthText = document.getElementById("healthText");
+    const runBtn = document.getElementById("runBtn");
+    const useridInput = document.getElementById("userid");
+    const resultBody = document.getElementById("resultBody");
+    const message = document.getElementById("message");
+    const requestId = document.getElementById("requestId");
+    const fallback = document.getElementById("fallback");
+    const latency = document.getElementById("latency");
+
+    async function checkHealth() {
+      try {
+        const response = await fetch("/health");
+        if (!response.ok) throw new Error(response.statusText);
+        healthDot.classList.add("ok");
+        healthText.textContent = "API ready";
+      } catch (err) {
+        healthDot.classList.remove("ok");
+        healthText.textContent = "API unavailable";
+      }
+    }
+
+    function renderItems(items) {
+      if (!items || items.length === 0) {
+        resultBody.className = "empty";
+        resultBody.textContent = "没有返回推荐结果。";
+        return;
+      }
+      resultBody.className = "";
+      const rows = items.map((item, index) => `
+        <tr>
+          <td class="rank">${index + 1}</td>
+          <td class="item">${item.itemid}</td>
+          <td class="score">${Number(item.score).toFixed(6)}</td>
+          <td class="source">${item.source || "-"}</td>
+        </tr>
+      `).join("");
+      resultBody.innerHTML = `
+        <table>
+          <thead>
+            <tr><th class="rank">Rank</th><th class="item">Item ID</th><th class="score">Score</th><th class="source">Source</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    async function requestRecommendations() {
+      const userid = Number(useridInput.value);
+      if (!Number.isInteger(userid) || userid < 0) {
+        message.textContent = "请输入有效用户 ID";
+        message.className = "message error";
+        return;
+      }
+      runBtn.disabled = true;
+      message.textContent = "请求中";
+      message.className = "message";
+      const started = performance.now();
+      try {
+        const response = await fetch("/ml/rec", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({userid})
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.detail?.error || response.statusText);
+        requestId.textContent = payload.request_id || "-";
+        fallback.textContent = payload.fallback_type || "-";
+        latency.textContent = `${(performance.now() - started).toFixed(1)} ms`;
+        message.textContent = `${payload.item_list.length} items`;
+        renderItems(payload.item_list);
+      } catch (err) {
+        message.textContent = err.message;
+        message.className = "message error";
+      } finally {
+        runBtn.disabled = false;
+      }
+    }
+
+    runBtn.addEventListener("click", requestRecommendations);
+    useridInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") requestRecommendations();
+    });
+    checkHealth();
+  </script>
+</body>
+</html>

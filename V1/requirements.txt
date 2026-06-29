@@ -1,0 +1,21 @@
+# Python 3.11
+#
+# Install PyTorch for CUDA 12.8 first:
+# pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+#
+# Then install the rest:
+# pip install -r requirements.txt
+
+numpy==1.26.4
+pandas==2.2.3
+tqdm==4.67.1
+scikit-learn==1.5.2
+redis==5.2.1
+fastparquet==2024.11.0
+onnx==1.17.0
+grpcio==1.67.1
+fastapi==0.115.6
+uvicorn==0.32.1
+elasticsearch==8.15.1
+tritonclient[grpc]==2.51.0
+requests==2.32.3
